@@ -1,0 +1,48 @@
+{% extends "expenses/base.html" %}
+{% load static %}
+{% block title %}Expenses{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/tables.css' %}">
+
+<div class="page-header">
+    <h2 class="page-title">Your Expenses</h2>
+    <a href="{% url 'add_expense' %}" class="btn-primary">➕ Add Expense</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Payment method</th>
+                <th>Description</th>
+                <th>Actions</th>
+                
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.category }}</td>
+                <td>₹ {{ expense.amount }}</td>
+                <td>{{expense.payment_method}}</td>
+                <td>{{expense.description}}</td>
+                <td>
+                    <a href="{% url 'edit_expense' expense.pk %}" class="action-btn btn-edit">Edit</a>
+                    <a href="{% url 'delete_expense' expense.pk %}" class="action-btn btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="empty-row">No expenses added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

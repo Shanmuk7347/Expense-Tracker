@@ -1,6 +1,6 @@
 from django.db.models import Sum
 from datetime import date
-from .models import Expense, Budget
+from .models import Expense, Budget, Income
 
 def get_budget_alerts(user):
     today = date.today()
@@ -39,3 +39,12 @@ def get_budget_alerts(user):
 
     return alerts
 
+def get_dashboard_summary(user):
+    total_expense = Expense.objects.filter(user= user).aggregate(total = Sum('amount'))['total'] or 0
+    total_income = Income.objects.filter(user= user).aggregate(total =Sum('amount'))['total'] or 0
+    savings = total_income - total_expense
+    alerts = get_budget_alerts(user)
+    return {'total_exoense': total_expense,
+            'total_income': total_income,
+            'savings': savings,
+            'alerts': alerts}
